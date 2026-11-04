@@ -1,0 +1,28 @@
+{
+  "name": "python-sql-injection",
+  "title": "Add user lookup",
+  "body": "Adds a helper that fetches a user by id.",
+  "diff": "# app/users.py\n@@ -10,4 +10,5 @@ def get_user(user_id):\n def get_user(user_id):\n-    return db.get_user(user_id)\n+    query = f\"SELECT * FROM users WHERE id = {user_id}\"\n+    return db.execute(query)\n",
+  "expected": [
+    {
+      "file": "app/users.py",
+      "line": 11,
+      "severity": "critical",
+      "category": "security",
+      "message": "SQL injection via f-string interpolation of user_id.",
+      "suggestion": "Use a parameterized query instead of interpolating the value.",
+      "confidence": 0.95
+    }
+  ],
+  "actual": [
+    {
+      "file": "app/users.py",
+      "line": 11,
+      "severity": "critical",
+      "category": "security",
+      "message": "SQL injection via f-string interpolation of user_id.",
+      "suggestion": "Use a parameterized query instead of interpolating the value.",
+      "confidence": 0.95
+    }
+  ]
+}

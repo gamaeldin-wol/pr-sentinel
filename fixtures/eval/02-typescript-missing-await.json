@@ -1,0 +1,28 @@
+{
+  "name": "typescript-missing-await",
+  "title": "Load user data",
+  "body": "Fetches a user and returns JSON.",
+  "diff": "# src/api.ts\n@@ -4,6 +4,7 @@ export async function loadUser(id: string) {\n export async function loadUser(id: string) {\n-  const response = await fetch(`/api/users/${id}`);\n-  return response.json();\n+  const response = fetch(`/api/users/${id}`);\n+  return response.json();\n }\n",
+  "expected": [
+    {
+      "file": "src/api.ts",
+      "line": 5,
+      "severity": "warning",
+      "category": "bug",
+      "message": "The fetch promise is not awaited, so response is a Promise and response.json() will fail.",
+      "suggestion": "Await fetch before calling json().",
+      "confidence": 0.92
+    }
+  ],
+  "actual": [
+    {
+      "file": "src/api.ts",
+      "line": 5,
+      "severity": "warning",
+      "category": "bug",
+      "message": "The fetch promise is not awaited, so response is a Promise and response.json() will fail.",
+      "suggestion": "Await fetch before calling json().",
+      "confidence": 0.9
+    }
+  ]
+}

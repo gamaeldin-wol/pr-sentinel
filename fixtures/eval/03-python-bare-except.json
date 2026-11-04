@@ -1,0 +1,28 @@
+{
+  "name": "python-bare-except",
+  "title": "Make job runner resilient",
+  "body": "Catches failures so the worker keeps running.",
+  "diff": "# app/jobs.py\n@@ -20,5 +20,6 @@ def run_job(job):\n     try:\n         job.run()\n-    except JobError:\n-        logger.exception(\"job failed\")\n+    except Exception:\n+        pass\n",
+  "expected": [
+    {
+      "file": "app/jobs.py",
+      "line": 23,
+      "severity": "warning",
+      "category": "bug",
+      "message": "The broad exception handler swallows the failure and hides the root cause.",
+      "suggestion": "Catch the specific exception and log it with context.",
+      "confidence": 0.88
+    }
+  ],
+  "actual": [
+    {
+      "file": "app/jobs.py",
+      "line": 23,
+      "severity": "warning",
+      "category": "clarity",
+      "message": "The broad exception handler swallows the failure and hides the root cause.",
+      "suggestion": "Catch the specific exception and log it with context.",
+      "confidence": 0.7
+    }
+  ]
+}

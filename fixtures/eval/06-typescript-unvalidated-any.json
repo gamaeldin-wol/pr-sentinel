@@ -1,0 +1,37 @@
+{
+  "name": "typescript-unvalidated-any",
+  "title": "Parse webhook payload",
+  "body": "Reads the raw webhook body and passes it to the processor.",
+  "diff": "# src/webhook.ts\n@@ -6,4 +6,5 @@ export async function handle(req: Request) {\n export async function handle(req: Request) {\n   const body = await req.text();\n-  const payload = JSON.parse(body) as WebhookPayload;\n+  const payload: any = JSON.parse(body);\n+  return process(payload);\n }\n",
+  "expected": [
+    {
+      "file": "src/webhook.ts",
+      "line": 8,
+      "severity": "warning",
+      "category": "clarity",
+      "message": "The parsed payload is typed as any instead of being validated against a schema.",
+      "suggestion": "Parse with Zod and pass the typed result to process().",
+      "confidence": 0.84
+    }
+  ],
+  "actual": [
+    {
+      "file": "src/webhook.ts",
+      "line": 8,
+      "severity": "warning",
+      "category": "clarity",
+      "message": "The parsed payload is typed as any instead of being validated against a schema.",
+      "suggestion": "Parse with Zod and pass the typed result to process().",
+      "confidence": 0.84
+    },
+    {
+      "file": "src/webhook.ts",
+      "line": 8,
+      "severity": "nitpick",
+      "category": "performance",
+      "message": "Consider whether the body could be streamed.",
+      "suggestion": null,
+      "confidence": 0.3
+    }
+  ]
+}

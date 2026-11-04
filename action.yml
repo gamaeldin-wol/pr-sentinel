@@ -1,0 +1,38 @@
+name: PR Sentinel
+description: AI pull-request review with structured, severity-tagged findings
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  api-key:
+    description: OpenAI-compatible API key
+    required: false
+  model:
+    description: Model name
+    required: false
+    default: gpt-4.1-mini
+  max-findings:
+    description: Maximum findings to report
+    required: false
+    default: "10"
+
+runs:
+  using: composite
+  steps:
+    - name: Install dependencies
+      shell: bash
+      run: npm ci
+    - name: Build
+      shell: bash
+      run: npm run build
+    - name: Review pull request
+      shell: bash
+      run: node dist/index.js
+      env:
+        INPUT_API-KEY: ${{ inputs.api-key }}
+        INPUT_MODEL: ${{ inputs.model }}
+        INPUT_MAX-FINDINGS: ${{ inputs.max-findings }}
+        OPENAI_API_KEY: ${{ inputs.api-key }}
+        OPENAI_MODEL: ${{ inputs.model }}
+        GITHUB_TOKEN: ${{ github.token }}

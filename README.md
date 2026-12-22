@@ -85,7 +85,7 @@ npm run eval
 npm run dev -- fixtures/sample.diff
 ```
 
-- `npm test` runs the prompt, diff-filtering, and metric tests.
+- `npm test` runs the prompt, diff-filtering, provider, review-formatting, and metric tests.
 - `npm run eval` runs the replay fixtures. It is deterministic and costs nothing.
 - `npm run dev -- <diff>` runs the local reviewer. Without `OPENAI_API_KEY`, it
   uses the offline heuristic provider.
@@ -167,8 +167,9 @@ jobs:
           model: gpt-4.1-mini
 ```
 
-The action never checks out or runs the pull request's code. It only reads the
-diff through the GitHub API and posts a review comment.
+The workflow checks out the base branch for the action code and never executes the
+pull request's code. The action only reads the diff through the GitHub API and posts
+a review comment.
 
 ---
 
